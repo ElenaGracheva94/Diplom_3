@@ -29,19 +29,24 @@ public class LoginTest {
         user = UserGenerator.getRandomUser();
         Response response = userClient.create(user);
         if (response.statusCode() == SC_OK) token = response.path("accessToken");
+
         driver.get(AppConfig.BASE_URL);
     }
 
     @After
     public void tearDown() {
-        if (driver != null) driver.quit();
-        if (token != null) userClient.delete(token);
+        if (driver != null) {
+            driver.quit();
+        }
+        if (token != null) {
+            userClient.delete(token);
+        }
     }
 
     @Test
     @DisplayName("Вход через главную")
     @Description("Кнопка Войти в аккаунт")
-    public void loginFromMainPage() {
+    public void loginFromMainPageTest() {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickLoginButton();
         new LoginPage(driver).login(user.getEmail(), user.getPassword());
@@ -51,7 +56,7 @@ public class LoginTest {
     @Test
     @DisplayName("Вход через ЛК")
     @Description("Кнопка Личный кабинет")
-    public void loginFromPersonalCabinet() {
+    public void loginFromPersonalCabinetTest() {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickPersonalCabinet();
         new LoginPage(driver).login(user.getEmail(), user.getPassword());
@@ -61,7 +66,7 @@ public class LoginTest {
     @Test
     @DisplayName("Вход через форму регистрации")
     @Description("Ссылка Войти")
-    public void loginFromRegistrationPage() {
+    public void loginFromRegistrationPageTest() {
         driver.get(AppConfig.BASE_URL + "/register");
         new RegisterPage(driver).clickLoginLink();
         new LoginPage(driver).login(user.getEmail(), user.getPassword());
@@ -71,7 +76,7 @@ public class LoginTest {
     @Test
     @DisplayName("Вход через восстановление пароля")
     @Description("Ссылка Войти")
-    public void loginFromForgotPasswordPage() {
+    public void loginFromForgotPasswordPageTest() {
         driver.get(AppConfig.BASE_URL + "/forgot-password");
         new ForgotPasswordPage(driver).clickLoginLink();
         new LoginPage(driver).login(user.getEmail(), user.getPassword());

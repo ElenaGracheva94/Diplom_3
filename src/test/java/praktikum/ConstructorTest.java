@@ -23,13 +23,15 @@ public class ConstructorTest {
 
     @After
     public void tearDown() {
-        if (driver != null) driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
     @Test
     @DisplayName("Переход к Соусам")
     @Description("Проверка переключения таба")
-    public void checkSaucesTab() {
+    public void checkSaucesTabTest() {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickSaucesTab();
         assertTrue(mainPage.isSaucesTabActive());
@@ -38,7 +40,7 @@ public class ConstructorTest {
     @Test
     @DisplayName("Переход к Начинкам")
     @Description("Проверка переключения таба")
-    public void checkFillingsTab() {
+    public void checkFillingsTabTest() {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickFillingsTab();
         assertTrue(mainPage.isFillingsTabActive());
@@ -47,7 +49,7 @@ public class ConstructorTest {
     @Test
     @DisplayName("Переход к Булкам")
     @Description("Проверка переключения таба")
-    public void checkBunsTab() {
+    public void checkBunsTabTest() {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickSaucesTab();
         mainPage.clickBunsTab();

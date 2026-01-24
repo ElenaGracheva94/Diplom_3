@@ -32,19 +32,22 @@ public class RegistrationTest {
 
     @After
     public void tearDown() {
-        if (driver != null) driver.quit();
-        // Пытаемся залогиниться под созданным юзером, чтобы удалить его
-        Response loginResponse = userClient.login(user);
-        if (loginResponse.statusCode() == SC_OK) {
-            String token = loginResponse.path("accessToken");
-            if (token != null) userClient.delete(token);
+        if (driver != null) {
+            driver.quit();
+        }
+        if (userClient != null && user != null) {
+            Response loginResponse = userClient.login(user);
+            if (loginResponse.statusCode() == SC_OK) {
+                String token = loginResponse.path("accessToken");
+                if (token != null) userClient.delete(token);
+            }
         }
     }
 
     @Test
     @DisplayName("Успешная регистрация")
     @Description("Регистрация с валидными данными")
-    public void successfulRegistration() {
+    public void successfulRegistrationTest() {
         RegisterPage regPage = new RegisterPage(driver);
         regPage.register(user.getName(), user.getEmail(), user.getPassword());
         LoginPage loginPage = new LoginPage(driver);
@@ -55,7 +58,7 @@ public class RegistrationTest {
     @Test
     @DisplayName("Ошибка регистрации")
     @Description("Пароль менее 6 символов")
-    public void registrationWithShortPassword() {
+    public void registrationWithShortPasswordTest() {
         RegisterPage regPage = new RegisterPage(driver);
         regPage.register(user.getName(), user.getEmail(), "123");
         assertTrue(regPage.isPasswordErrorDisplayed());
